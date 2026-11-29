@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微积分与线性代数 · 学习工作台</title>
+<script>
+  // 深色模式：先于渲染应用，避免闪白
+  (function(){try{if(localStorage.getItem('mathqa.theme')==='dark')
+    document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();
+</script>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wm" aria-hidden="true"><span>制作者：网安院 · 梁俊昊 · 谢天民 · 任梓钰 · 王鑫鑫</span></div>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#/">
+      <span class="logo">∫</span>
+      <span class="bt">微积分与线性代数</span>
+    </a>
+    <nav class="nav">
+      <a href="#/" data-nav="home">首页</a>
+      <a href="#/learn" data-nav="learn">学习之路</a>
+      <a href="#/lab" data-nav="lab">实验室</a>
+      <a href="#/exam" data-nav="exam">考试</a>
+      <a href="#/diagnose" data-nav="diagnose">诊断</a>
+      <a href="#/wrong" data-nav="wrong">错题本<span id="navWrong" class="badge" hidden>0</span></a>
+      <a href="#/settings" data-nav="settings">设置</a>
+      <a href="#/about" data-nav="about">说明</a>
+      <button class="icon-btn" id="themeBtn" title="切换深色/浅色" style="margin-left:8px">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main id="app" class="wrap main"></main>
+
+<footer class="site-foot">制作者：网安院 · 梁俊昊 · 谢天民 · 任梓钰 · 王鑫鑫</footer>
+
+<!-- AI 抽屉 -->
+<aside id="agentPanel" class="agent" aria-hidden="true">
+  <div class="agent-head">
+    <div class="ah-left">
+      <span class="avatar">分</span>
+      <div>
+        <b>小分 · 苏格拉底引导</b>
+        <div class="ah-sub" id="agentMode">离线引导模式</div>
+      </div>
+    </div>
+    <button class="icon-btn" id="agentClose" title="收起">✕</button>
+  </div>
+  <div class="agent-body" id="agentBody"></div>
+  <div class="agent-quick" id="agentQuick"></div>
+  <form class="agent-input" id="agentForm">
+    <input id="agentText" placeholder="说说你卡在哪一步…" autocomplete="off">
+    <button type="submit" class="btn primary sm">发送</button>
+  </form>
+</aside>
+<div id="agentMask" class="mask" hidden></div>
+
+<div id="modalMask" class="mask" hidden>
+  <div class="modal" id="modalBox"></div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/contrib/auto-render.min.js"></script>
+<script src="data/questions.js"></script>
+<script src="data/learn.js"></script>
+<script src="data/exams.js"></script>
+<script src="assets/widgets.js"></script>
+<script src="assets/agent.js"></script>
+<script src="assets/learn.js"></script>
+<script src="assets/exam.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  // 深色模式切换
+  (function () {
+    var btn = document.getElementById('themeBtn');
+    if (!btn) return;
+    function sync() {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+      btn.title = dark ? '切到浅色' : '切到深色';
+    }
+    btn.addEventListener('click', function () {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (dark) document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', 'dark');
+      try { localStorage.setItem('mathqa.theme', dark ? 'light' : 'dark'); } catch (e) {}
+      sync();
+    });
+    sync();
+  })();
+</script>
+</body>
+</html>
